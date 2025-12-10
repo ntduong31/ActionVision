@@ -1,51 +1,51 @@
 # 🎬 ActionVision - Human Detection + Action Recognition
 
-Pipeline **nhận dạng hành vi + phát hiện người** sử dụng **YOLOv8** và **MMAction2**. Hỗ trợ đến **710 loại hành động** với model SOTA.
+Production-ready pipeline for **Behavior Detection** integrating **YOLOv8** (Human Detection) and **MMAction2** (Action Recognition). Supports up to **710 action classes** with SOTA models.
 
 ![MMAction2](https://img.shields.io/badge/MMAction2-OpenMMLab-blue)
 ![YOLOv8](https://img.shields.io/badge/YOLOv8-Ultralytics-purple)
 ![Python](https://img.shields.io/badge/Python-3.8+-green)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-## ✨ Tính Năng
+## ✨ Features
 
-| Tính năng | Mô tả |
-|-----------|-------|
-| 🎯 **Action Recognition** | Nhận dạng hành động từ video |
-| 👤 **Human Detection** | Phát hiện người với YOLOv8 |
-| 📦 **Bounding Box** | Vẽ bbox + action label overlay |
-| 🎬 **Video Output** | Xuất video kết quả với visualization |
-| 🚀 **3 Models** | SlowFast, VideoMAE, UniFormerV2 (SOTA) |
+| Feature | Description |
+|---------|-------------|
+| 🎯 **Action Recognition** | Recognize human actions from video inputs |
+| 👤 **Human Detection** | Detect multiple persons using YOLOv8 |
+| 📦 **Visualization** | Bounding boxes + action label overlays |
+| 🎬 **Video Output** | Export processed video with rich visualization |
+| 🚀 **Multi-Model** | Supports SlowFast, VideoMAE, and UniFormerV2 (SOTA) |
 
-## 📊 Models Hỗ Trợ
+## 📊 Supported Models
 
-| Model | Classes | Accuracy | Size | Speed |
-|-------|---------|----------|------|-------|
-| SlowFast R50 | 400 | 76.8% | 140MB | Nhanh |
-| VideoMAE ViT-Large | 400 | 85.3% | 600MB | Trung bình |
-| **UniFormerV2-L/14@336** | **710** | **SOTA** | 1.4GB | Chậm |
+| Model | Classes | Accuracy (K400) | Size | Speed |
+|-------|---------|-----------------|------|-------|
+| SlowFast R50 | 400 | 76.8% | 140MB | Fast |
+| VideoMAE ViT-Large | 400 | 85.3% | 600MB | Medium |
+| **UniFormerV2-L/14@336** | **710** | **SOTA** | 1.4GB | Slow |
 
 ## 🚀 Quick Start
 
-### 1. Cài đặt
+### 1. Installation
 
 ```bash
 cd ActionVision
 
-# Cài dependencies
+# Install dependencies
 pip install -U openmim ultralytics
 mim install mmengine "mmcv>=2.0.0,<2.2.0" "mmdet>=3.0.0"
 
-# Clone MMAction2
+# Clone & Install MMAction2
 git clone https://github.com/open-mmlab/mmaction2.git
 cd mmaction2 && pip install -v -e . && cd ..
 
-# Cài thêm
+# Install additional requirements
 pip install -r requirements.txt
 pip install "numpy<2" "opencv-python<4.10"
 ```
 
-### 2. Tải Models
+### 2. Download Models
 
 ```bash
 # SlowFast (76.8% accuracy, 140MB) - default
@@ -54,67 +54,67 @@ python3 download_model.py
 # VideoMAE (85.3% accuracy, 600MB)
 python3 download_videomae.py
 
-# UniFormerV2 (SOTA, 710 classes, 1.4GB) - khuyên dùng
+# UniFormerV2 (SOTA, 710 classes, 1.4GB) - Recommended
 python3 download_uniformerv2.py
 ```
 
-### 3. Chạy Inference
+### 3. Run Inference
 
 ```bash
-# Mặc định: UniFormerV2 (SOTA, 710 classes)
+# Default: UniFormerV2 (SOTA, 710 classes)
 python3 inference_with_detection.py --video your_video.mp4 --output result.mp4
 
-# Chọn model khác
+# Choose a different model
 python3 inference_with_detection.py --video video.mp4 --output result.mp4 --model videomae
 python3 inference_with_detection.py --video video.mp4 --output result.mp4 --model slowfast
 ```
 
-## 🎮 Sử Dụng Chi Tiết
+## 🎮 Detailed Usage
 
-### Pipeline Chính (Human Detection + Action Recognition)
+### Main Pipeline (Human Detection + Action Recognition)
 
 ```bash
-# Cơ bản
+# Basic usage
 python3 inference_with_detection.py --video video.mp4 --output result.mp4
 
-# Với JSON output
+# With JSON output
 python3 inference_with_detection.py --video video.mp4 --output result.mp4 --output-json result.json
 
-# Tùy chọn detection threshold
+# Custom detection threshold
 python3 inference_with_detection.py --video video.mp4 --output result.mp4 --det-score-thr 0.6
 
-# Top-k actions
+# Show Top-K actions
 python3 inference_with_detection.py --video video.mp4 --output result.mp4 --topk 10
 
-# Chạy trên CPU
+# Run on CPU
 python3 inference_with_detection.py --video video.mp4 --output result.mp4 --device cpu
 ```
 
-### Pipeline Cơ Bản (Chỉ Action Recognition)
+### Basic Pipeline (Action Recognition Only)
 
 ```bash
 python3 inference.py --video video.mp4 --output-json result.json
 ```
 
-## 📁 Cấu Trúc Project
+## 📁 Project Structure
 
 ```
 ActionVision/
-├── inference_with_detection.py  # 🎯 Pipeline chính (Human + Action)
-├── inference.py                 # Action recognition only
-├── download_model.py            # Tải SlowFast
-├── download_videomae.py         # Tải VideoMAE  
-├── download_uniformerv2.py      # Tải UniFormerV2
-├── configs/                     # Model configs
+├── inference_with_detection.py  # 🎯 Main Pipeline (Human + Action)
+├── inference.py                 # Action recognition only script
+├── download_model.py            # Downloader for SlowFast
+├── download_videomae.py         # Downloader for VideoMAE  
+├── download_uniformerv2.py      # Downloader for UniFormerV2
+├── configs/                     # Model configurations
 ├── checkpoints/                 # Model weights
-├── demo_videos/                 # Videos demo
-├── outputs/                     # Kết quả
-├── mmaction2/                   # MMAction2 framework
-├── kinetics710_labels.txt       # 710 action labels
+├── demo_videos/                 # Demo videos
+├── outputs/                     # Inference outputs
+├── mmaction2/                   # MMAction2 framework source
+├── kinetics710_labels.txt       # 710 action classes list
 └── LICENSE                      # MIT License
 ```
 
-## 📊 Output Mẫu
+## 📊 Sample Output
 
 ```
 =================================================================
@@ -148,23 +148,23 @@ ActionVision/
 
 ## 🔧 Troubleshooting
 
-| Lỗi | Giải pháp |
+| Error | Solution |
 |-----|-----------|
-| CUDA out of memory | `--device cpu` |
-| Model not found | Chạy `download_*.py` |
-| Video không decode | `sudo apt install ffmpeg` |
+| CUDA out of memory | Use `--device cpu` |
+| Model not found | Run `download_*.py` scripts |
+| Video decoding error | `sudo apt install ffmpeg` |
 
 ## 📝 Arguments
 
-| Argument | Mô tả | Default |
-|----------|-------|---------|
-| `--video` | Đường dẫn video input | Required |
-| `--output` | Đường dẫn video output | Required |
+| Argument | Description | Default |
+|----------|-------------|---------|
+| `--video` | Path to input video | Required |
+| `--output` | Path to output video | Required |
 | `--model` | `slowfast`, `videomae`, `uniformerv2` | `uniformerv2` |
-| `--device` | `cuda:0` hoặc `cpu` | Auto-detect |
-| `--det-score-thr` | Ngưỡng detection | `0.5` |
-| `--topk` | Số lượng top actions | `5` |
-| `--output-json` | Đường dẫn JSON output | None |
+| `--device` | `cuda:0` or `cpu` | Auto-detect |
+| `--det-score-thr` | Human detection confidence threshold | `0.5` |
+| `--topk` | Number of top actions to display | `5` |
+| `--output-json` | Path to save results as JSON | None |
 
 ## 🙏 Credits
 
